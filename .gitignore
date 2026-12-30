@@ -1,0 +1,11 @@
+# Local configuration and signing material
+apps.json
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+/build/
+/qa/
+*.tmp

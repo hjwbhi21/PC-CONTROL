@@ -1,0 +1,5 @@
+package com.pccontrol.mobile;
+public class LinkStateTest{
+ static int n=0;static void check(boolean yes,String msg){n++;if(!yes)throw new AssertionError(msg);System.out.println("PASS "+msg);}
+ public static void main(String[] args){LinkState s=new LinkState();check(!s.canSend(),"initial connection blocks inputs");s.healthy();check(s.canSend(),"verified session enables");s.lost();check(!s.canSend(),"transport failure blocks");s.lost();check(!s.canSend(),"repeated failure remains blocked");s.healthy();check(s.canSend(),"successful read-only health restores");s.revoke();check(!s.canSend(),"logout blocks");s.healthy();check(!s.canSend(),"revoked session cannot revive");LinkState fresh=new LinkState();fresh.healthy();long old=fresh.stamp();check(fresh.canSend(old,100,200),"fresh command accepted");fresh.lost();long retry=fresh.stamp();fresh.healthy(retry);check(!fresh.canSend(old,100,200),"command before transport loss never replayed");check(!fresh.canSend(retry,100,2000),"expired queued command never sent");fresh.lost();fresh.healthy(retry);check(!fresh.canSend(),"stale health result cannot revive connection");System.out.println("CHECKS "+n);}
+}

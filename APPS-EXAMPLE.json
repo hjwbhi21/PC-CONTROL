@@ -1,0 +1,9 @@
+{
+  "apps": [
+    {
+      "id": "browser",
+      "label": "Edge (пример)",
+      "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    }
+  ]
+}

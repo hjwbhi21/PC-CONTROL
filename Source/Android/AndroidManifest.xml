@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pccontrol.mobile" android:versionCode="12" android:versionName="2.2">
+ <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-feature android:name="android.hardware.camera" android:required="false"/>
+ <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+ <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="PC CONTROL" android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/icon" android:debuggable="false" android:supportsRtl="true">
+  <activity android:name=".ScanActivity" android:exported="false" android:screenOrientation="portrait"/>
+  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>
